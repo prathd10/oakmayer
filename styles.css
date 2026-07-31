@@ -592,10 +592,10 @@ body.loaded .hero-content.centered-content {
 }
 
 .showcase-title {
-  font-size: 2.6rem;
+  font-size: 2.8rem;
   line-height: 1.1;
   color: var(--navy);
-  margin-bottom: 0.75rem;
+  margin-bottom: 1.25rem;
 }
 
 .showcase-ingredients {
@@ -611,9 +611,9 @@ body.loaded .hero-content.centered-content {
 
 .showcase-desc {
   font-size: 1.02rem;
-  color: var(--text-muted);
+  color: var(--navy-dark);
   line-height: 1.65;
-  margin-bottom: 2.2rem;
+  margin-bottom: 2.5rem;
 }
 
 .showcase-action {
@@ -631,23 +631,26 @@ body.loaded .hero-content.centered-content {
 }
 
 .showcase-btn {
-  background: transparent;
-  border: none;
-  padding: 0;
-  font-family: var(--font-mono);
+  background: var(--navy);
+  color: var(--gold);
+  border: 1px solid var(--navy);
+  padding: 0.6rem 1.8rem;
+  font-family: var(--font-display);
   font-size: 0.75rem;
-  letter-spacing: 0.1em;
+  font-weight: 600;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--navy);
-  border-bottom: 1px solid var(--gold);
-  padding-bottom: 4px;
   cursor: pointer;
-  transition: var(--transition-fast);
+  transition: all 0.3s ease;
+  border-radius: 0;
+  text-align: left;
+  width: fit-content;
 }
 
 .showcase-btn:hover {
-  color: var(--gold);
-  border-bottom-color: var(--navy);
+  background: var(--gold);
+  color: var(--navy-dark);
+  border-color: var(--gold);
   transform: translateY(-2px);
 }
 
@@ -895,73 +898,97 @@ body.loaded .hero-content.centered-content {
 
 /* Product selections drawer */
 .config-products-list {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
   gap: 1.5rem;
 }
 
 .config-product-row {
-  display: flex;
-  align-items: center;
-  padding: 1rem;
-  background-color: var(--beige);
+  position: relative;
+  overflow: hidden;
+  height: 240px;
+  background-color: var(--navy-dark);
   border: 1px solid rgba(38, 57, 72, 0.06);
   transition: var(--transition-fast);
+  text-align: left;
+  cursor: default;
 }
 
 .config-product-row:hover {
-  border-color: rgba(197, 160, 89, 0.3);
+  border-color: rgba(197, 160, 89, 0.5);
 }
 
 .config-product-row img {
-  width: 60px;
-  height: 60px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  border-radius: 50%;
-  margin-right: 1.5rem;
+  border-radius: 0;
+  margin-right: 0;
+  transition: transform 0.5s ease;
+  opacity: 0.75;
+}
+
+.config-product-row:hover img {
+  transform: scale(1.04);
 }
 
 .config-product-details {
-  flex-grow: 1;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1rem 0.85rem 0.75rem;
+  background: linear-gradient(to top, rgba(25, 38, 49, 0.92) 0%, transparent 100%);
+  flex-grow: 0;
+  width: 100%;
 }
 
 .config-product-details h4 {
   font-family: var(--font-serif);
-  font-size: 1.3rem;
-  color: var(--navy-dark);
+  font-size: 1rem;
+  color: #fff;
+  line-height: 1.2;
 }
 
 .config-product-details p {
-  font-size: 0.8rem;
-  color: var(--text-muted);
+  font-size: 0.65rem;
+  color: rgba(255,255,255,0.75);
+  margin-top: 0.15rem;
+  margin-bottom: 0.6rem;
 }
 
 .config-quantity-selector {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
 }
 
 .qty-btn {
-  width: 28px;
-  height: 28px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
-  border: 1px solid var(--navy-light);
-  background: none;
+  border: 1px solid rgba(255,255,255,0.6);
+  background: rgba(255,255,255,0.15);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.85rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  color: var(--navy);
+  color: #fff;
   transition: var(--transition-fast);
 }
 
 .qty-btn:hover {
-  background-color: var(--navy);
-  color: var(--beige);
-  border-color: var(--navy);
+  background-color: var(--gold);
+  color: var(--navy-dark);
+  border-color: var(--gold);
 }
 
 .qty-btn:disabled {
@@ -971,9 +998,11 @@ body.loaded .hero-content.centered-content {
 
 .qty-val {
   font-family: var(--font-sans);
-  font-weight: 600;
-  width: 20px;
+  font-weight: 700;
+  width: 16px;
   text-align: center;
+  color: #fff;
+  font-size: 0.8rem;
 }
 
 /* Customizer summary footer */
@@ -1949,40 +1978,81 @@ header.scrolled .hamburger-btn span {
     height: 60px;
   }
 
-  /* Hero */
+  /* Ultra-Compact Hero Content for Mobile */
   .hero {
-    height: 100svh; /* Safe area for mobile */
+    min-height: 100svh;
+    height: 100svh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
     background-attachment: scroll;
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .hero-container-centered {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+    text-align: left;
+  }
+
+  .hero-content.centered-content {
+    max-width: 270px;
+    text-align: left;
+    margin: 0;
+  }
+
+  .hero .gold-accent {
+    font-size: 0.55rem;
+    letter-spacing: 0.18em;
+    margin-bottom: 0.2rem;
+    display: block;
   }
 
   .hero h1 {
-    font-size: 2.6rem;
+    font-size: 1.25rem;
+    line-height: 1.15;
     letter-spacing: -0.01em;
+    color: var(--beige);
+    margin-bottom: 0.35rem;
+    text-shadow: 0 3px 10px rgba(25, 38, 49, 0.5);
   }
 
   .hero-video-overlay {
-    background: rgba(25, 38, 49, 0.65);
+    background: linear-gradient(180deg, rgba(25, 38, 49, 0.72) 0%, rgba(25, 38, 49, 0.45) 55%, rgba(25, 38, 49, 0.6) 100%);
   }
 
   .hero p {
-    font-size: 0.95rem;
-    margin: 0 0 2rem 0;
-    color: #ffffff;
+    font-size: 0.65rem;
+    line-height: 1.35;
+    margin: 0 0 0.6rem 0;
+    color: rgba(255, 255, 255, 0.85);
+    max-width: 95%;
+    letter-spacing: 0.01em;
+    text-shadow: 0 2px 8px rgba(25, 38, 49, 0.5);
   }
 
   .hero-ctas {
-    flex-direction: column;
-    gap: 1rem;
-    align-items: flex-start;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
   }
 
   .btn-premium {
-    padding: 0.85rem 1.75rem;
-    font-size: 0.72rem;
+    padding: 0.4rem 0.9rem;
+    font-size: 0.55rem;
+    letter-spacing: 0.1em;
   }
 
   .scroll-indicator {
-    display: none;
+    display: none !important;
   }
 
   /* Sections */
@@ -2145,17 +2215,24 @@ header.scrolled .hamburger-btn span {
   }
 
   .config-product-row {
-    padding: 0.75rem;
+    position: relative;
+    overflow: hidden;
+    height: 240px;
+    padding: 0;
   }
 
   .config-product-row img {
-    width: 48px;
-    height: 48px;
-    margin-right: 1rem;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    margin-right: 0;
   }
 
   .config-product-details h4 {
-    font-size: 1.1rem;
+    font-size: 1rem;
   }
 
   .config-summary {
@@ -2192,18 +2269,42 @@ header.scrolled .hamburger-btn span {
     max-width: 100%;
   }
 
-  /* Parallax */
+  /* Parallax (Tower of Indulgence) Ultra-Compact Mobile Layout */
   .section-parallax {
     background-attachment: scroll;
-    height: 55vh;
+    height: 45vh;
+    min-height: 270px;
+    padding: 1rem;
+  }
+
+  .parallax-content {
+    max-width: 270px;
+    padding: 0.4rem;
+  }
+
+  .parallax-content .gold-accent {
+    font-size: 0.55rem;
+    letter-spacing: 0.18em;
+    margin-bottom: 0.2rem;
   }
 
   .parallax-content h2 {
-    font-size: 2.2rem;
+    font-size: 1.15rem;
+    line-height: 1.15;
+    margin: 0.2rem 0 0.35rem 0;
   }
 
   .parallax-content p {
-    font-size: 0.95rem;
+    font-size: 0.65rem;
+    line-height: 1.35;
+    margin-bottom: 0.6rem;
+    color: rgba(249, 243, 235, 0.85);
+  }
+
+  .parallax-content .btn-premium {
+    padding: 0.4rem 0.9rem;
+    font-size: 0.55rem;
+    letter-spacing: 0.1em;
   }
 
   /* Newsletter */
@@ -2303,8 +2404,22 @@ header.scrolled .hamburger-btn span {
 
 /* --- SMALL PHONES (≤ 480px) --- */
 @media (max-width: 480px) {
-  .hero h1 {
-    font-size: 2rem;
+  .section-parallax {
+    height: 45vh;
+    min-height: 260px;
+  }
+
+  .hero h1,
+  .parallax-content h2 {
+    font-size: 1.1rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .hero p,
+  .parallax-content p {
+    font-size: 0.62rem;
+    line-height: 1.3;
+    margin-bottom: 0.5rem;
   }
 
   .logo {
@@ -2344,12 +2459,20 @@ header.scrolled .hamburger-btn span {
     min-height: 220px;
   }
 
-  .parallax-content h2 {
-    font-size: 1.9rem;
-  }
-
   .section-parallax {
     height: 60vh;
+    min-height: 380px;
+  }
+
+  .parallax-content h2 {
+    font-size: 1.35rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .parallax-content p {
+    font-size: 0.72rem;
+    line-height: 1.4;
+    margin-bottom: 0.85rem;
   }
 
   .newsletter-wrapper h2 {
@@ -2989,11 +3112,14 @@ header.scrolled .hamburger-btn span {
   }
   
   .menu-hero-content h1 {
-    font-size: 2.4rem;
+    font-size: clamp(1.85rem, 5.5vw, 2.4rem);
+    line-height: 1.15;
+    margin: 0.5rem 0 0.8rem;
   }
   
   .menu-hero-content p {
-    font-size: 0.95rem;
+    font-size: clamp(0.85rem, 2.8vw, 0.92rem);
+    line-height: 1.5;
   }
 
   .menu-page-body .showcase-row {

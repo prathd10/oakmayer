@@ -303,12 +303,9 @@ export function generateShowcaseRowHTML(cookie, index) {
       </div>
       <div class="showcase-text-col">
         <div class="showcase-text-content">
-          <span class="showcase-num">${numStr} / 10</span>
           <h3 class="showcase-title">${cookie.name}</h3>
-          <p class="showcase-ingredients">${cookie.ingredients}</p>
           <p class="showcase-desc">${cookie.description}</p>
           <div class="showcase-action">
-            <span class="showcase-price">₹${cookie.price} / Selection Box of 6</span>
             <button class="cookie-add-btn showcase-btn" 
               data-id="${cookie.id}"
               data-cookie="${cookie.name}" 
