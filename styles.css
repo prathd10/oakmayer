@@ -1367,9 +1367,7 @@ footer {
 }
 
 .footer-credit {
-  margin-top: 1.5rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid rgba(249, 243, 235, 0.1);
+  margin-top: 1rem;
   text-align: right;
 }
 
@@ -1380,18 +1378,14 @@ footer {
 }
 
 .footer-credit p {
-  font-family: var(--font-sans);
-  font-size: 0.95rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--beige);
+  font-size: 0.8rem;
+  color: rgba(249, 243, 235, 0.4);
   margin: 0;
 }
 
 .footer-credit strong {
-  color: var(--gold);
-  font-weight: 700;
+  color: rgba(249, 243, 235, 0.6);
+  font-weight: 600;
 }
 
 /* Cart Drawer */
